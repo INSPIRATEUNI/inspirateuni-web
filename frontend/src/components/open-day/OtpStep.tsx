@@ -19,6 +19,8 @@ import { Notice } from "./Notice";
 
 const CAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
 const RESEND_SECONDS = 60;
+/** WhatsApp de ayuda para quien no puede entrar con su correo. */
+const HELP_WHATSAPP_URL = "https://wa.me/51923526259";
 
 type OtpStepProps = {
   /** Se llama cuando la sesión quedó abierta. */
@@ -113,6 +115,22 @@ export function OtpStep({ onVerified, description }: OtpStepProps) {
     />
   ) : null;
 
+  const help = (
+    <Notice tone="info" title="¿Problemas con tu correo?">
+      Si no te llega el código u ocurre otro problema, escríbenos por WhatsApp
+      al{" "}
+      <a
+        href={HELP_WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-bold underline"
+      >
+        923 526 259
+      </a>{" "}
+      para atenderte.
+    </Notice>
+  );
+
   if (!sentTo) {
     const { errors, isSubmitting } = emailForm.formState;
     return (
@@ -140,6 +158,7 @@ export function OtpStep({ onVerified, description }: OtpStepProps) {
             {isSubmitting ? "Enviando…" : "Enviarme el código"}
           </Button>
         </div>
+        {help}
       </form>
     );
   }
@@ -196,6 +215,7 @@ export function OtpStep({ onVerified, description }: OtpStepProps) {
             : "Enviarme otro código"}
         </button>
       </div>
+      {help}
     </div>
   );
 }
