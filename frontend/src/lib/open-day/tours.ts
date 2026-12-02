@@ -69,8 +69,8 @@ export function eventTiers(sessions: TourSession[]) {
 }
 
 /**
- * Niveles sin elegir que todavía tienen una sesión viable. Es la regla maximal
- * de `confirm_selection`: mientras la lista no esté vacía no se puede confirmar.
+ * Niveles sin elegir que todavía tienen una sesión viable. Son opcionales:
+ * sirve para avisar que aún puede sumar recorridos, no para bloquear.
  */
 export function pendingTiers(
   sessions: TourSession[],

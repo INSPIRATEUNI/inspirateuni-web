@@ -334,7 +334,7 @@ export function RegistrationWizard({
       icon: <ClockIcon />,
       status: stepStatus(2, current),
       lockedHint:
-        "Elige un recorrido por nivel; separamos el cupo por unos minutos.",
+        "Elige de uno a tres recorridos; separamos el cupo por unos minutos.",
       content: registration && (
         <TourPicker
           event={event}
