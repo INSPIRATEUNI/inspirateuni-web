@@ -43,8 +43,8 @@ const TIER_TONES = { high: "magenta", mid: "orange", low: "blue" } as const;
 const RELOAD_CODES = new Set(["hold_expired", "bad_state", "not_found"]);
 
 /**
- * Elección de recorridos: un recorrido por nivel, sin cruces y con cupo para
- * todo el grupo. Retiene cupo en el servidor con un temporizador y, al final,
+ * Elección de recorridos: de uno a tres (máximo uno por nivel), sin cruces y
+ * con cupo para todo el grupo. Retiene cupo en el servidor con un temporizador y, al final,
  * confirma la selección (ya no se puede cambiar).
  */
 export function TourPicker({
@@ -155,7 +155,7 @@ export function TourPicker({
       )}
 
       <p className="text-muted-foreground">
-        Elige un recorrido por nivel, con cupo para tus{" "}
+        Elige al menos un recorrido (máximo uno por nivel), con cupo para tus{" "}
         <strong className="text-foreground">{seats}</strong>{" "}
         {seats === 1 ? "visitante" : "visitantes"}. Entre recorridos dejamos{" "}
         {buffer} minutos para el traslado, así que no se pueden cruzar. Al
@@ -200,7 +200,7 @@ export function TourPicker({
             {chosenTiers.has(tier) ? (
               <Tag tone="green">Elegido</Tag>
             ) : pending.includes(tier) ? (
-              <Tag tone={TIER_TONES[tier]}>Falta elegir</Tag>
+              <Tag tone={TIER_TONES[tier]}>Opcional</Tag>
             ) : (
               <Tag variant="neutral">Sin opciones para tu grupo</Tag>
             )}
@@ -301,10 +301,11 @@ export function TourPicker({
         <div className="grid gap-3 rounded-lg bg-tint-magenta p-5">
           {pending.length > 0 ? (
             <p className="text-sm">
-              Aún puedes elegir en:{" "}
-              <strong>{pending.map((t) => TIER_LABELS[t]).join(", ")}</strong>.
-              Para confirmar, elige un recorrido en cada nivel que tenga
-              opciones.
+              Elegiste {chosen.length}{" "}
+              {chosen.length === 1 ? "recorrido" : "recorridos"}. Si quieres,
+              puedes sumar en:{" "}
+              <strong>{pending.map((t) => TIER_LABELS[t]).join(", ")}</strong>,
+              o confirmar así.
             </p>
           ) : (
             <p className="text-sm">
@@ -316,7 +317,7 @@ export function TourPicker({
           <div>
             <Button
               bolt
-              disabled={pending.length > 0 || busy !== null}
+              disabled={busy !== null}
               onClick={() => setConfirming(true)}
             >
               Confirmar recorridos
@@ -377,6 +378,12 @@ export function TourPicker({
                 </li>
               ))}
           </ul>
+          {pending.length > 0 && (
+            <p className="text-sm">
+              Todavía puedes sumar un recorrido en:{" "}
+              <strong>{pending.map((t) => TIER_LABELS[t]).join(", ")}</strong>.
+            </p>
+          )}
           <Notice tone="warning" title="Después no podrás cambiarlos">
             Al confirmar, reservamos estos recorridos para tu grupo. Tendrás{" "}
             {event.reservationHours} horas
